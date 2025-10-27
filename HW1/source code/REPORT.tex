@@ -1,0 +1,161 @@
+\def \Subject {تمرین سری ۱ }
+\def \Course {انتقال داده ها}
+\def \Authors {{ جواد فرجی  99522005}\\{}\\{  پرنیان شاکریان 99400064 }} 
+\begin{center}
+\vspace{.4cm}
+{\bf {\huge \Subject}}\\
+\vspace{1cm}
+{\bf \Large \Course}
+\vspace{2cm}
+\end{center}
+{\bf \Authors }  \\
+\hspace{\fill} 
+{\Large } \\
+\hrule
+\vspace{1cm}
+
+\clearpage
+
+%\huge{\Subject}\\[1.5 cm]
+%\chapterauthor{\Author~ : \StudentNumber}
+
+\section{سوال 1}
+\subsection{}
+
+\begin{flalign*}
+&\mathcal{F}\{ \text{rect}(t) \} = \text{sinc}(f) \hspace{1cm} \Longrightarrow \hspace{0.5cm} \tag{1}
+\mathcal{F}\{ 2\, \text{ rect}(t/4) \} = 8 \, \text{sinc}(4f) && \\{}\\
+&\mathcal{F}\{ \Lambda(t) \} = \text{sinc}^2(f)  \hspace{1cm} \Longrightarrow \hspace{0.5cm} \tag{2}
+\mathcal{F}\{ 2\,\Lambda(t/2) \} = 4 \, \text{sinc}^2(2f) && \\{}\\
+&\xRightarrow[]{ \text{(1) و (2)} }  \hspace{1cm} \mathcal{F}\{ x(t) = 2\,\text{rect}(t/4) - 2\,\Lambda(t/2) \} = 8 \, \text{sinc}(4f) - 4 \, \text{sinc}^2(2f) &&
+\end{flalign*}
+
+\subsection{}
+\begin{flalign*}
+&\mathcal{F}\{ \text{rect}(t) \} = \text{sinc}(f) \hspace{0.5cm} \Longrightarrow \mathcal{F}\{ 2\,\text{rect}(t/4) \} = 2\,\times 4\,  \text{sinc}(4f) = 8\,\text{sinc}(4f) \hspace{0.5cm} \tag{1} \\{}\\
+&\mathcal{F}\{ \Lambda(t) \} = \text{sinc}^2(f)    \tag{2} && \\{}\\
+&\xRightarrow[]{ \text{(1) و (2)} }  \hspace{1cm} \mathcal{F}\{ x(t) = 2\text{rect}(t/4) - \Lambda(t) \} = 8 \, \text{sinc}(4f) - \text{sinc}^2(f) &&
+\end{flalign*}
+\section{سوال 2}
+
+\begin{flalign*}
+%
+&\mathcal{F}\{ x(t) \} = X(f)  \hspace{1cm} \Longrightarrow \hspace{0.5cm} 
+\mathcal{F}\{kx(at + b)\} = \frac{k e^{2\pi fj(b/a)}}{|a|}X(f/a) && \\{}\\
+&\Longrightarrow \hspace{0.1cm} \tag{1}
+\mathcal{F}\{4\,\Lambda(-2\,t+3)\} = 4\,e^{2\pi fj(-3/2)}\text{sinc}^2(-f/2) = 2\,e^{-3\pi fj}\text{sinc}^2(-f/2) && \\{}\\{}\\
+%
+&\mathcal{F}\{ \text{rect}(t) \} = \text{sinc}(f) \hspace{1cm} \Longrightarrow \hspace{0.5cm}
+\mathcal{F}\{\text{sinc}(t) \} = \text{rect}(-f) && \\{}\\
+&\Longrightarrow \hspace{0.1cm} \tag{2}
+\mathcal{F}\{ \text{sinc}(2\,t-3)\} = \frac{e^{2\pi fj(-3/2)}}{2}\text{rect}(-f/2) = \frac{1}{2}e^{-3\pi fj}\text{rect}(-f/2) && \\{}\\{}\\
+&\xRightarrow[]{ \text{(1) و (2)} }  \hspace{1cm} \mathcal{F}\{ x(t)\} = 2\,e^{-3\pi fj}\text{sinc}^2(-f/2) + \frac{1}{2}e^{-3\pi fj}\text{rect}(-f/2) &&
+\end{flalign*}
+\clearpage
+\begin{align*}
+&x(-f) = x(f)
+&\text{نکته : اگر تابع زوج باشد :} \\{}\\
+&\Rightarrow  \hspace{1cm} \mathcal{F}\{ x(t)\} = 2\,e^{-3\pi fj}\text{sinc}^2(f/2) + \frac{1}{2}e^{-3\pi fj}\text{rect}(f/2) &&
+\end{align*}
+\section{سوال 3}
+\begin{flalign*}
+& y(t)=x(t)*h(t) = \text{rect}(4t - 6)* e^{-3t}u(t)\\{}\\
+& \text{rect}(4t - 6) \quad \Rightarrow \quad
+\left\{
+\begin{aligned}
+    1 \hspace{0.5cm} -13/8 \leq t \leq -11/8  \\
+    0 \hspace{1.95cm} t: \text{بقیه جاها} \\
+\end{aligned}
+\right. \hspace{2cm}
+\text e^{-3t}u(t) \quad \Rightarrow \quad
+\left\{
+\begin{aligned}
+    e^{-3t} \hspace{0.5cm} t \geq 0  \\
+    0 \hspace{1cm} t < 0 \\
+\end{aligned}
+\right. \\{}\\
+&\int_{-\infty}^{\infty} x(t - \tau)h(\tau) d\tau \hspace{3cm}\text{در سه بازه $t$ بررسی می کنیم} \\{}\\
+& t < -13/8 \hspace{2cm} \Rightarrow \hspace{2cm} \int_{-\infty}^{\infty} x(t - \tau)h(\tau) = 0\\{}\\
+& -13/8 < t < -11/8 \hspace{0.25cm} \Rightarrow \hspace{0.25cm} \int_{-\infty}^{\infty} x(t - \tau)h(\tau) = \int_{0}^{t + 13/8} 1 \times e^{-3\tau}d\tau = -\frac{1}{3}e^{-3\tau}\Bigg|_{0}^{t + 13/8} = \frac{1}{3}(1 - e^{-(3t + 39/8)})\\{}\\
+& t > -11/8 \hspace{0.25cm} \Rightarrow \hspace{0.25cm} \int_{-\infty}^{\infty} x(t - \tau)h(\tau) = \int_{t + 11/8}^{t + 13/8} 1 \times e^{-3\tau}d\tau = -\frac{1}{3}e^{-3\tau}\Bigg|_{t + 11/8}^{t + 13/8} = \frac{1}{3}(e^{-(3t + 33/8)} - e^{-(3t + 39/8)})\\{}\\
+&\Rightarrow \hspace{1cm} \frac{1}{3}(u(t + \frac{13}{8})(1 - e^{-(3t + \frac{39}{8})}) - u(t + \frac{11}{8})(1 - e ^{-(3t + \frac{33}{8})}))
+\end{flalign*}
+\section{سوال 4}
+\subsection{}
+\begin{figure}[H]
+\centering
+    \includegraphics[width=0.5\linewidth]{Screenshot 2023-12-02 130413.png}
+    \caption{$x_1(t)=tan^2(\pi t+\pi /4)$}
+\end{figure}
+\begin{align*}
+    \int_{-\infty}^{\infty} |x_1(t)|^2 dt = \int_{-\infty}^{\infty} |tan(\pi t+\pi /4)|^2 dt
+\end{align*}
+\noindent
+	با توجه به حاصل فوق شکل نمودار سیگنال به صورت فوق است
+مقادیر همگی مثبت هستند و بینهایت\\{}\\ نیز می‌باشند پس نمیتواند سیگنال انرژی باشد. از طرفی به دلیل نقاط با مقدار بی‌کران پس توان هم نیست در\\{}\\نتیجه نه توان نه انرژی است.
+\subsection{}
+\begin{align*}   
+&x_2(t) = \sum_{k=0}^{\infty} (-1)^k \delta(t - 4k)
+\Rightarrow E =\int_{-\infty}^{\infty} |x_2(t)|^2 dt = \sum_{k=0}^{\infty} \delta(t - 4k) \\{}\\
+&\Rightarrow P = \frac{1}{2T} \int_{-T}^{T} |x_2(t)|^2 dt \quad \text{as }\quad T \to \infty \Rightarrow P =\frac{1}{2T}\sum_{k=0}^{T} \delta(t - 4k)
+\end{align*}
+\noindent
+	سیگنال فوق قطاری از سیگنال‌های ضربه بوده ( انرژی سیگنال‌های ضربه نامحدود بوده) چون این سیگنال\\{}\\در زمان نامحدود است پس انرژی آن نیز نامحدود می‌شود. چون این سیگنال متناوب است پس می توانیم\\{}\\توان این نمودار را برابر با مساحت زیر نمودار یک دوره تناوب تقسیم بر دوره تناوب قرار دهیم. ، در آخرهم\\{}\\باید بر دو تقسیم کنیم چون تابع فقط برای x های مثبت تعریف شده است پس پاسخ نهایی برابر است\\{}\\با: 
+ \begin{align*}
+ &P = \frac{1}{4 \times 2} = \frac{1}{8}    
+ \end{align*}
+ \noindent
+ پس سیگنال توان است.
+ \subsection{}
+ \begin{align*}     
+ &x_3(t) = e^{3\pi tj} \Rightarrow E =\int_{-\infty}^{\infty} |x_3(t)|^2 dt =\int_{-\infty}^{\infty} |e^{3\pi tj}|^2 dt\\{}\\
+ &e^{jt}= \cos(t) + j\sin(t) \Rightarrow |e^{jt}|=\cos^2(t
+) + \sin^2(t) = 1 \\{}\\
+&\Rightarrow E =\int_{-\infty}^{\infty}  dt= t\Bigg|_{-\infty}^{\infty}
+\end{align*}
+ \noindent
+ این انتگرال نامحدود است پس سیگنال انرژی نیست.\\
+ \begin{align*}    
+&E = \frac{1}{2T} \int_{-T}^{T} |e^{3\pi fj}|^2 dt \quad \text{as }\quad T \to \infty \Rightarrow P = \frac{1}{2T}\int_{-\infty}^{\infty}  dt 
+ \end{align*}
+\noindent
+این یک سیگنال متناوب با دامنه مثلا 2 است پس باید مساحت زیرنمودار بازه ای به اندازه 2 را بدست\\{}\\ آوریم و بر اندازه بازه (2) تقسیم می کنیم.
+ \hspace{5cm}$\frac{1 \times 2}{2} = 1$  \\{}\\
+پس سیگنال توان است.
+\section{سوال 5}
+\par
+برای محاسبه $i(t)$ بر حسب $r(t)$ , $u(t)$ با $2r(t)$ شروع خواهیم کرد. در نقطه $1$ برابر $-u(t-1)$ است.\\{}\\شیب سیگنال باید از $2$ به $\frac{1}{2}$ تبدیل شود. پس $r(t-1)$$\frac{3}{2}$ در نقطه $1$ اعمال می‌شود تا شیب را به $\frac{1}{2}$\\{}\\ برساند. در نقطه $3$، $tu(t-3)$ مشاهده می‌شود. سیگنال انتظار دارد که باز با شیب $\frac{1}{2}$ حرکت کند اما\\{}\\شیب مد نظر $-3$ است به همین منظور $r(t-3)$$\frac{-7}{2}$ را اعمال می‌کنیم تا شیب تبدیل شود. برای ثابت\\{}\\سیگنال در مقدار $5$ در $t\geq4$ یک سیگنال با شیب $+3$ از این نقطه به بعد اعمال می‌شود.
+\begin{align*}
+&i(t)= 2r(t) - u(t-1) - \frac{3}{2}r(t - 1) + u(t - 3) - \frac{7}{2}r(t - 3) + 3r(t - 4)   
+\end{align*}
+\noindent
+از قبل می دانیم :\hspace{2cm} $u'(t) = \delta(t)$
+\begin{align*}
+&i'(t) = 2u(t) - \delta(t - 1) - \frac{3}{2}u(t - 1) + \delta(t - 3) - \frac{7}{2}u(t - 3) + 3u(t - 4)
+\end{align*}
+\section{سوال 6}
+\par
+در صورتی $x(t)$ حقیقی بوده که به ازای همه مقادیر $t$ مقدار تابع حقیقی باشد و زوج است در صورتی که\\{}\\برای همه $t$ ها $x(t)=x(-t)$ باشد.\\{}\\
+اثبات: می دانیم : 
+\begin{flalign*}
+\mathcal{F}\{x(t)\} = X(f) \hspace{0.5cm} \Rightarrow \hspace{0.5cm} \mathcal{F}\{x(-t)\} = X^\ast(f) \hspace{0.5cm} \text{و} \hspace{0.5cm}
+\mathcal{F}\{x^\ast(t)\} = X^\ast(-f) \\{}\\
+\left.
+\begin{aligned}
+    \text{زوج} \hspace{0.5cm} x(t) = x(-t)  \\
+    \text{حقیقی} \hspace{0.5cm} x(t) = x^\ast(t) \\
+\end{aligned}
+\right\}
+\quad \Rightarrow \quad
+X(f) = X^\ast(f) = X^\ast(-f)
+\end{flalign*}
+\noindent
+چون $X(f) = X^\ast(f)$ پس سیگنال حقیقی است، در نتیجه $X(f)$ و $X^\ast(f)$ را با $R(f)$ نشان \\{}\\می دهیم. و چون $R(f) = R(-f)$ پس تابع زوج است.
+\section{سوال 7}
+فرض می کنیم $A(t) = \delta(t - \tau)$ \hspace{0.5cm} $\Leftarrow$ \hspace{0.5cm} $x(t) * \delta(t - \tau) = x(t) * A(t)$ \\{}\\
+$\Rightarrow \int_{-\infty}^{\infty}x(\alpha)A(t - \alpha) d\alpha \hspace{5cm}$ \\{}\\
+می دانیم $A(t)$ زمانی مقدار دارد که : \hspace{0.5cm} $t = \tau$ \hspace{0.5cm} \\{}\\
+پس $A(t - \alpha)$ زمانی مقدار دارد که : \hspace{0.5cm} $t - \alpha = \tau$ \hspace{0.5cm} در نتیجه : \hspace{0.5cm} $\alpha = t - \tau$ \\{}\\
+پس به جای $x(\alpha)$ قرار می دهیم $x(t - \tau)$ و چون مقدار ثابتی دارد از انتگرال بیرون می آید. \\{}\\
+ $ x(t - \tau)\int_{-\infty}^{\infty}A(t - \alpha) d\alpha = x(t - \alpha) \times 1 = x(t - \alpha) \hspace{3cm}$  \\{}\\
+انتگرال از منفی بی نهایت تا مثبت بی نهایت تابع دلتا دیراک با هر شیفتی برابر با یک است.

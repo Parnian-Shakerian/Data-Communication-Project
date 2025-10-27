@@ -1,0 +1,277 @@
+\def \Subject {پروژه سری ۱ }
+\def \Course {انتقال داده ها}
+\def \Authors {{ جواد فرجی  99522005}\\{}\\{  پرنیان شاکریان 99400064 }} 
+\begin{center}
+\vspace{.4cm}
+{\bf {\huge \Subject}}\\
+\vspace{1cm}
+{\bf \Large \Course}
+\vspace{2cm}
+\end{center}
+{\bf \Authors }  \\
+\hspace{\fill} 
+{\Large } \\
+\hrule
+\vspace{1cm}
+
+\clearpage
+
+%\huge{\Subject}\\[1.5 cm]
+%\chapterauthor{\Author~ : \StudentNumber}
+\begin{spacing}{2.0}
+\section{گام اول}
+\par
+با توجه به توضیحات داده شده در مستند، نرم افزار MATLAB را بر روی سیستم خود نصب کرده و به ادامه کار می‌پردازیم.
+\section{گام دوم}
+\par
+درگام دوم، عکس مورد نظر خود را به عنوان ورودی برنامه‌مان می‌دهیم. 
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.4\linewidth]{images/project.jpg}
+    \label{fig:project}
+    \caption{تصویر ورودی}
+\end{figure}
+\par
+کد متلب این گام را بررسی می‌کنیم:
+\begin{itemize}
+\item \text{ابتدا با دستور imread فایل تصویر را خوانده و داده‌ها را در متغیر I ذخیره می‌کنیم.}
+\item \text{با دستور imwrite داده‌های تصویر ذخیره شده را در یک فایل تصویر جدید می‌نویسیم.}
+\item \text{و با دستور imshow فایل مرحله قبل را در خروجی نشان می‌دهیم.}
+\end{itemize}
+\begin{latin}
+\begin{verbatim}
+I = imread("project.jpg");
+imwrite(I, "q2.png");
+imshow(I);
+\end{verbatim}
+\end{latin}
+\clearpage
+\section{گام سوم}
+\par
+در گام سوم، با استفاده از تابع rgb2gray  تصویر رنگی اولیه را به تصویر خاکستری تبدیل می‌کنیم.
+کد متلب این گام را بررسی می‌کنیم:
+\begin{itemize}
+\item \text{ابتدا با دستور imread فایل تصویر را خوانده و داده‌ها را در متغیر RGB ذخیره می‌کنیم.}
+\item \text{سپس با دستور   figure و imshow تصویر RGB ذخیره شده را نمایش می‌دهیم.}
+\item \text{با کمک دستور \lr{I = rgb2gray(RGB)} تصویرRGB  را به مقیاس خاکستری تبدیل می‌کنیم.}
+\item \text{با  figure و imshow(I) تصویر خاکستری ذخیره شده را نمایش می‌دهیم.}
+\end{itemize}
+\begin{latin}
+\begin{verbatim}
+RGB = imread("project.jpg");
+figure;
+imshow(RGB)
+I = rgb2gray(RGB);
+figure;
+imshow(I);
+\end{verbatim}
+\end{latin}
+\par
+بررسی انواع تصاویر:
+\begin{itemize}
+    \item \begin{latin} binary images: \end{latin}
+    \par
+    این تصاویر در ماتریس \text{$ m \times n$} ذخیره می‌شوند که رنگ سیاه آن معادل صفر و رنگ سفید معادل یک می‌باشد. این تصاویر در تکنولوژی‌هایی همانند OCR و مسائلی از این دست استفاده می‌شود. حجم این تصاویر کمتر از بقیه بوده زیرا فقط سیاه و سفید می‌باشند.
+    \item \begin{latin} grayscale images: \end{latin}
+    \par
+    این تصاویر در ماتریس \text{$ m \times n$} ذخیره می‌شوند که هر عضو آن شدت رنگ پیکسل را نشان می‌دهد و هر پیکسل سایه‌ای از رنگ خاکستری می باشد. برای نمایش سایه‌های خاکستری، می‌توان از تعداد بیت‌های مختلف استفاده کرد. بزرگترین عدد برای رنگ سفید و کوچکترین عدد برای سیاه است.
+    \item \begin{latin} indexed images: \end{latin}
+    \par
+    در این تصاویر، آرایه‌ای به نام map از ۳ مقدار آبی، قرمز و سبز داریم که در هر پیکسل به جای قرار داشتن ۳ مقدار از مولفه‌ها، ایندکس یکی از اعضای آرایه قرار دارد. در واقع در هر ایندکس یک ترکیب رنگ با شدتهای متفاوت موجود است.
+    \item \begin{latin} RGB images: \end{latin}
+    \par
+    این تصاویر در ماتریس های سه بعدی \text{$3 \times m \times n$} ذخیره می شوند. در واقع سه کانال قرمز، آبی و سبز وجود دارد که هشت بیتی بوده و از 0 تا 255 مقدار می گیرد. و این رنگ نشان دهنده شدت کانال است. برای مثال (255,0,0) نشان دهنده قرمز خالص است.
+\end{itemize}
+\section{گام چهارم}
+\par
+در گام چهارم با استفاده از قطعه کد زیر، تصویر  Grayscale تولید شده در مرحله قبل را مشاهده کرده و ذخیره می‌کنیم.
+\par
+کد متلب این گام را بررسی می‌کنیم:
+\begin{itemize}
+\item \text{ابتدا با دستور imread فایل را خوانده و داده‌ها را در متغیر RGB ذخیره می‌کنیم.}
+\item \text{سپس با تابع  $rgb2gray$  تصویر RGB را به مقیاس خاکستری برده و در متغیر I ذخیره می کنیم.}
+\item داده های تصویر ذخیره شده در متغیر I را در یک فایل جدید به نام $q4.png$ با استفاده{  \\} از تابع imwrite می‌نویسیم.
+\item \text{دستور imshow(I) تصویر خاکستری ذخیره شده در متغیر I را نمایش می‌دهد.}
+\end{itemize}
+\begin{latin}
+\begin{verbatim}
+RGB = imread("project.jpg");
+I = rgb2gray(RGB);
+imwrite(I,"q4.png");
+imshow(I);
+\end{verbatim}
+\end{latin}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.4\linewidth]{images/q4.png}
+    \label{fig:project}
+    \caption{تصویر خروجی}
+\end{figure}
+\par
+تفاوت فرمت های متفاوت عکس:
+\begin{itemize}
+    \item \begin{latin} tiff: \end{latin}
+    \par
+    مخفف \lr{Tagged Image File Format} می‌باشد، که یک فرمت Lossless یا بدون از دست دادن است. این فرمت نسبت به دیگر فرمت‌ها بیشترین حجم فایل را داشته و نیاز به فشرده سازی و الگوریتم های کاهشی ندارند و معمولا در عکس‌های حرفه‌ای استفاده می‌شود.
+    \item \begin{latin} bmp: \end{latin}
+    \par
+    فرمت Bitmap توسط شرکت مایکروسافت برای ویندوز توسعه یافت. این فرمت همانند tiff ، به کاربر امکان ذخیره فایل‌های با کیفیت اما با حجم بالا را داده و از نوع فشرده سازی بدون اتلاف می‌باشد.
+    \item \begin{latin} jpg: \end{latin}
+    \par
+    تصاویر JPEG از نوع فشرده سازی با اتلاف می‌باشند. این فشرده سازی، باعث کاهش حجم و همچنین افت کیفیت تصاویر می شود که در حالت روزمره مشهود نمی‌باشند. حجم مناسب این فایل‌ها، آن‌ها را برای نگه داری و ارسال بسیار مناسب می‌کند، اما برای پرینت‌های حرفه‌ای مناسب نیستند.
+    \item \begin{latin} png: \end{latin}
+    \par
+    این نوع تصاویر از نوع فشرده سازی بدون اتلاف می‌باشند که به نوعی مخالف فشرده سازی قبلی بوده و میتوان به بازسازی دوباره داده اصلی از فایل فشرده رسید. در این فرمت، فایل‌ها توانایی ذخیره تا ۱۶ میلیون رنگ را دارند.
+\end{itemize}
+\par
+در نهایت، مشاهده می‌کنیم که به ترتیب فرمت‌های tiff ،  bmp ، png و در نهایت jpg بهترین گزینه‌ها برای ذخیره فایل‌ها با بالاترین کیفیت تا پایین‌ترین کیفیت می‌باشند.
+\section{گام پنجم}
+\par
+در گام پنجم با توجه به جستجوهای صورت گرفته پی می‌بریم که تصویرها از نوع سیگنال توان نیستند اما از نوع سیگنال انرژی می‌باشند. هر عضو ماتریس نشان دهنده انرژی آن می‌باشد که با جمع آن‌ها می‌توان به انرژی کل تصویر رسید. دو راه برای انجام این کار وجود دارد اولی طبق نکته ذکرشده فوق و دیگری طبق رابطه پارسوال ابتدا تبدیل فوریه آن را محاسبه کرده و سپس انرژی این سینگال را در حوزه فرکانس به دست می‌آوریم. \lr{energy : 2184146074}
+\par
+کد متلب این گام را بررسی می‌کنیم:
+\begin{itemize}
+\item \text{ابتدا با دستور imread فایل را خوانده و داده‌ها را در متغیر RGB ذخیره می‌کنیم.}
+\item \text{سپس با تابع  $rgb2gray$  تصویر RGB را به مقیاس خاکستری برده و در متغیر I ذخیره می کنیم.}
+\item در ادامه انرژی تصویر grayscale را محاسبه می‌کنیم. انرژی با تبدیل $2D grayscale$ تصویر I به بردار ستونی با استفاده از (:) و سپس جمع‌بندی مقادیر مجذور هر پیکسل محاسبه می‌شود.
+\item \text{مقدار انرژی محاسبه شده را با استفاده از تابع fprintf نمایش می‌دهیم.}
+\begin{latin}
+\begin{verbatim}
+RGB = imread("project.jpg");
+I = rgb2gray(RGB);
+energy = sum((I(:).^2));
+fprintf('Energy of the grayscale image: %f\n', energy);
+\end{verbatim}
+\begin{mdframed}[backgroundcolor=gray!20]
+Energy of the grayscale image: 2184146074.000000
+\end{mdframed}
+\end{latin}
+\end{itemize}
+\section{گام ششم}
+در گام ششم به تصویر gray-scale نویز اضافه می کنیم. نویز در واقع بخشهای ناخواسته و ندانسته  از سیگنال هستند که در سیگنال اصلی اختلالاتی به جود می آورند. snr مفهوم لگاریتمی از تقسیم توان سیگنال به توان نویز بوده و مقدار بالای آن بهتر است چون که نشان دهنده نسبت کم نویز به سیگنال اصلی است.
+\par
+کد متلب این گام را بررسی می‌کنیم:
+\begin{itemize}
+\item \text{ابتدا با دستور imread فایل را خوانده و داده‌ها را در متغیر RGB ذخیره می‌کنیم.}
+\item \text{سپس با تابع  $rgb2gray$  تصویر RGB را به مقیاس خاکستری برده و در متغیر I ذخیره می کنیم.}
+\item واریانس و میانگین دلخواه را تعریف می کنیم و با استفاده از دستور imnoise و با استفاده از نویز گاوسی تصویر را نویزدار می کنیم و در متغیر J می ریزیم و با دستور imshow تصویر نویزی شده را نمایش می دهیم.
+\item سپس میزان snr دو تصویر را محاسبه و نمایش می دهیم. باید توجه داشت که ورودی تابع snr یک بردار یک سطری است پس با استفاده از (:) ماتریس تصویر را به بردار تبدیل می کنیم. هم چنین با دستور double اعداد ماتریس را به دابل تبدیل می کنیم.
+\item در آخر با تابع imwrite تصویر نویزی را ذخیره می کنیم
+\begin{latin}
+\begin{verbatim}
+RGB = imread("project.jpg");
+I = rgb2gray(RGB);
+variance = 0.05;
+meanvalue = 0;
+J = imnoise(I, 'gaussian', meanvalue, variance); 
+imshow(J); 
+snr_I = snr(double(I(:)));
+snr_J = snr(double(J(:)));
+fprintf('SNR of the original image: %.2f dB\n', snr_I);
+fprintf('SNR of the noisy image: %.2f dB\n', snr_J);
+imwrite(J,"q6.png")
+\end{verbatim}
+\begin{mdframed}[backgroundcolor=gray!20]
+SNR of the original image: -5.07 dB \\
+SNR of the noisy image: -9.46 dB
+\end{mdframed}
+\end{latin}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.4\linewidth]{images/q6.png}
+    \label{fig:project}
+    \caption{تصویر خروجی}
+\end{figure}
+\end{itemize}
+\section{گام هفتم}
+\par
+در گام هفتم سعی داریم تصویر $Gray-Scale-8bit$ نویزی شده را به حوزه فرکانس برده و آن را طبق راهنمایی گفته شده رسم کنیم. هر پیکسل در عکس تبدیل فوریه، نشان دهنده یک موج سینوسی دو بعدی با فرکانس وابسته به فاصله از مرکز می‌باشد. نتیجه نشان می‌دهد که بزرگی فرکانس‌های تصویر، هرچه از مرکز دورتر می‌شویم کمتر می‌شود. فرکانس‌های کمتر حاوی اطلاعات بیشتری نسبت به فرکانس‌های بالاتر هستند.
+\par
+کد متلب این گام را بررسی می‌کنیم:
+\begin{itemize}
+\item \text{ابتدا با دستور imread فایل را خوانده و داده‌ها را در متغیر RGB ذخیره می‌کنیم.}
+\item \text{سپس با تابع  $rgb2gray$  تصویر RGB را به مقیاس خاکستری برده و در متغیر I ذخیره می کنیم.}
+\item واریانس و میانگین دلخواه را تعریف می کنیم و با استفاده از دستور imnoise و با استفاده از نویز گاوسی تصویر را نویزدار می کنیم و در متغیر J می ریزیم.
+\item در ادامه تبدیل فوریه دوبعدی تصویر مقیاس خاکستری J را محاسبه می‌کنیم.
+\item در آخر دستور $imshow(FT, [])$ نتیجه تبدیل فوریه (FT) را نمایش می‌دهد. از [] در imshow برای مقیاس‌بندی شدت نمایش استفاده می‌شود.
+\begin{latin}
+\begin{verbatim}
+RGB = imread("project.jpg");
+I = rgb2gray(RGB);
+variance = 0.01;
+meanvalue = 0;
+J = imnoise(I, 'gaussian', meanvalue, variance);
+FT = fftshift(log(abs(fft2(J))));
+imshow(FT,[]);
+\end{verbatim}
+\end{latin}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.4\linewidth]{images/q7.png}
+    \label{fig:project}
+    \caption{تصویر خروجی}
+\end{figure}
+\end{itemize}
+\par
+پاسخ به سوالات:
+\subsection{چرا مرکز تصویر از همه نقاط دیگر نورانی تر است؟ }
+زیرا بخش زیادی از عکس فرکانس کمتری داشته و مرکز تصویر حاوی اطلاعات بیشتری است. نقطه روشن در مرکز نشان می‌دهد که بخش قابل توجهی از انرژی تصویر در فرکانس‌های پایین متمرکز شده است.
+\subsection{چرا هر چه از مرکز دورتر می‌شویم نقاط کم نورتر می‌شوند؟ }
+این نقاط فرکانس بیشتری را در برگرفته و نشان دهنده تغییرات ناگهانی در عکس اصلی می‌باشند. اجزای فرکانس بالاتر دامنه کمتری در تصویر اصلی دارند زیرا جزئیات دقیق‌تری را نشان می‌دهند.
+\subsection{بالا و پایین ترین فرکانس در تصویر کدام نقاط است؟ }
+مرکز دارای کمترین فرکانس و هرچه از مرکز دورتر می شویم فرکانس بیشتر می‌شود. بالاترین فرکانس‌ها در لبه‌های بیرونی تصویر قرار دارند. انتقال از فرکانس‌های پایین به بالا در حین حرکت از مرکز به لبه‌ها، مطابق با طیف فرکانس‌های موجود در تصویر اصلی است.
+\subsection{گام هشتم}
+\par
+با کمک مستند اصلی سایت متلب، از روش  filter gaussian استفاده کرده تا عمل denoise را پیاده سازی کنیم. با توجه به راهنمایی سایت و تابع از پیش تعریف شده PSNR به حذف نویز از تصویر می‌پردازیم. PSNR معیاری برای تعیین کیفیت تصویر حذف نویز شده در مقایسه با تصویر اصلی است. هرچه مقدار خروجی این تابع بیشتر باشد عمل کرد ما بهتر خواهد بود. \lr{PSNR value:29.31 dB} 
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.4\linewidth]{images/q8.png}
+    \label{fig:project}
+    \caption{تصویر رفع نویزشده}
+\end{figure}
+\par
+کد متلب این گام را بررسی می‌کنیم:
+\begin{itemize}
+\item \text{ابتدا با دستور imread فایل را خوانده و داده‌ها را در متغیر RGB ذخیره می‌کنیم.}
+\item \text{سپس با تابع  $rgb2gray$  تصویر RGB را به مقیاس خاکستری برده و در متغیر I ذخیره می کنیم.}
+\item نویز گاوسی با واریانس مورد نظر خود را به تصویر اضافه کرده و تصویر حاصل در J ذخیره می‌کنیم.
+\item \text{از تابع imgaussfilt برای اعمال فیلتر گاوسی برای حذف نویز تصویر استفاده می‌کنیم.}
+\item نسبت PSNR بین تصویر رفع نویزشده (denoisedImage) و تصویر اصلی (I) محاسبه و نمایش داده می‌شود.
+\item شکل با سه نمودار فرعی ایجاد کرده تا تصویر اصلی، نویزدار و حذف شده در کنار هم نمایش داده شود.
+\item در آخر با تابع imwrite تصویر رفع نویز شده را ذخیره می کنیم
+\begin{latin}
+\begin{verbatim}
+RGB = imread("project.jpg");
+I = rgb2gray(RGB);
+variance = 0.01;
+meanvalue = 0;
+J = imnoise(I, 'gaussian', meanvalue, variance); 
+denoisedImage = imgaussfilt(J, 1); 
+psnrValue = psnr(denoisedImage, I);
+fprintf('PSNR: %.2f dB\n', psnrValue);
+figure;
+subplot(1, 3, 1); imshow(I); title('Original Image');
+subplot(1, 3, 2); imshow(J); title('Noisy Image');
+subplot(1, 3, 3); imshow(denoisedImage); title('Denoised Image');
+imwrite(denoisedImage,"q8.png");
+\end{verbatim}
+\begin{mdframed}[backgroundcolor=gray!20]
+PSNR: 29.32 dB
+\end{mdframed}
+\end{latin}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\linewidth]{images/compare.png}
+    \label{fig:project}
+    \caption{مقایسه سه تصویر}
+\end{figure}
+\end{itemize}
+\clearpage
+\par
+بازه psnr برای سیگنال های مختلف :
+\begin{itemize}
+    \item برای تصویرها و ویدئو‌های فشرده شده بین ۳۰ تا ۵۰ دسی بل بوده که ۸ بیتی است.
+    \item برای ۱۲ بیتی خروجی از ۶۰ به بالا مناسب است.
+    \item مقدارهای قابل قبول برای انتقال های بی سیم بین ۲۰ تا ۲۵ می‌باشد.
+\end{itemize}
+\end{spacing}

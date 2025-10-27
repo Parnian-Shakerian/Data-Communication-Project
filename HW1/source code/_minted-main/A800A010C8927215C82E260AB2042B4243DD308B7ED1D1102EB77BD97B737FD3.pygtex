@@ -1,0 +1,15 @@
+\begin{Verbatim}[commandchars=\\\{\}]
+\PYG{n}{def} \PYG{n}{partition}\PYG{p}{(}\PYG{n}{arr}\PYG{p}{,}\PYG{n}{low}\PYG{p}{,}\PYG{n}{high}\PYG{p}{):} 
+    \PYG{n}{i} \PYG{p}{=} \PYG{p}{(} \PYG{n}{low}\PYG{o}{\PYGZhy{}}\PYG{l+m+mi}{1} \PYG{p}{)}         \PYG{c}{\PYGZsh{} index of smaller element }
+    \PYG{n}{pivot} \PYG{p}{=} \PYG{n}{arr}\PYG{p}{[}\PYG{n}{high}\PYG{p}{]}     \PYG{c}{\PYGZsh{} pivot}
+
+    \PYG{k}{for} \PYG{n}{j} \PYG{n}{in} \PYG{n+nb}{range}\PYG{p}{(}\PYG{n}{low} \PYG{p}{,} \PYG{n}{high}\PYG{p}{):} 
+        \PYG{c}{\PYGZsh{} If current element is smaller than or }
+        \PYG{c}{\PYGZsh{} equal to pivot }
+        \PYG{k}{if}   \PYG{n}{arr}\PYG{p}{[}\PYG{n}{j}\PYG{p}{]} \PYG{o}{\PYGZlt{}}\PYG{p}{=} \PYG{n}{pivot}\PYG{p}{:} 
+            \PYG{n}{i} \PYG{p}{=} \PYG{n}{i}\PYG{o}{+}\PYG{l+m+mi}{1} 
+            \PYG{n}{arr}\PYG{p}{[}\PYG{n}{i}\PYG{p}{],}\PYG{n}{arr}\PYG{p}{[}\PYG{n}{j}\PYG{p}{]} \PYG{p}{=} \PYG{n}{arr}\PYG{p}{[}\PYG{n}{j}\PYG{p}{],}\PYG{n}{arr}\PYG{p}{[}\PYG{n}{i}\PYG{p}{]} 
+  
+    \PYG{n}{arr}\PYG{p}{[}\PYG{n}{i}\PYG{o}{+}\PYG{l+m+mi}{1}\PYG{p}{],}\PYG{n}{arr}\PYG{p}{[}\PYG{n}{high}\PYG{p}{]} \PYG{p}{=} \PYG{n}{arr}\PYG{p}{[}\PYG{n}{high}\PYG{p}{],}\PYG{n}{arr}\PYG{p}{[}\PYG{n}{i}\PYG{o}{+}\PYG{l+m+mi}{1}\PYG{p}{]} 
+    \PYG{k}{return} \PYG{p}{(} \PYG{n}{i}\PYG{o}{+}\PYG{l+m+mi}{1} \PYG{p}{)}
+\end{Verbatim}
